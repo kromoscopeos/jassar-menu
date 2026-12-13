@@ -43,7 +43,7 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 ## Components
 
 - **Icon set (inline SVG, camel → plum on hover with 1px lift):** line-art fallbacks for items with no café asset — V60 dripper, براد ابو اربعة, اتاي cups, price-set cup glyphs. Hand-authored paths; `role="img"` + Arabic `aria-label` on each.
-- **Product imagery:** café artwork composited on transparent WebP (see *Real assets*) — `.cup-img` (26/38px rows), `.item-img` (40px list rows), `.puff-img` (card band). Decorative `alt=""` (item names adjacent as text); explicit width/height prevent CLS; `loading="lazy"` below the tea band.
+- **Product imagery:** café artwork composited on transparent WebP (see *Real assets*) — `.cup-img` (26/38px rows), `.item-img` (40px list rows), `.puff-img` (card band). Decorative `alt=""` (item names adjacent as text); explicit width/height prevent CLS. All images load eagerly — total image payload is ~324KB, and lazy-triggering proved unreliable in automated/in-app browsers (WhatsApp in-app webview audience).
 - **Dotted leaders:** 1px dotted camel, `opacity:.6`, flex-grow between name and price.
 - **Ornament dividers:** fading rule + eight-point rosette (two rotated squares) between bands.
 - **Brand mark & favicon:** the café's own logo (`logo.webp`) inside a plum rounded badge; favicon is a plum cup glyph PNG (`favicon.png`).
