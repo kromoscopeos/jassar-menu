@@ -43,6 +43,12 @@ web craft.
 - Deploy: GitHub Pages under `kromoscopeos`, repo `jassar-menu` (public — required for free Pages).
 - The owner (Adel) confirms items/prices before the page goes live.
 
+## Since the first build (owner-directed, Dec 2026)
+
+- The café supplied a real asset library (`Pictures/tea/`, `Pictures/gen/`): all product imagery is now the café's own artwork (cups, vessels, puff pins, logo), and the footer uses the café's real wide camel-on-dunes watercolor + lavender botanical corner art — superseding the "recreate motifs generically" constraint for imagery.
+- Owner restructured content: اتاي مغربي → شاي مغربي and تجاي عراقي → شاي عراقي (renames); شاي عراقي + نعناع وزعفران moved into the tea grid (7 teas, 4+3 desktop); specialists trimmed to 5; a بف photo-card band added; the V60 icon re-sourced to a coffee-cup cutout.
+- Where the owner's live instructions conflict with strict Canva page-1 fidelity, the owner's instructions win; prices still must never be invented.
+
 ## Capabilities and Constraints
 
 - Single page; Arabic only (RTL); page-1 menu content only (drinks columns + add-ons band + prices).
