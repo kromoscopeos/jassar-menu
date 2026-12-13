@@ -58,7 +58,7 @@ Pipeline (scripts in `~/.hermes/cache/scratch/teaproc/`):
 2. **Plate pass** — where a light-gray serving plate survived the flood (dominant ring colour ≈ (230,230,230)), a second flood removes it. **Native-alpha exceptions — karkadeh, mint saffron, snack tray & abu-arbaa pot:** `hibiscus.png` ships with clean native binary alpha (83.6% opaque, zero semi-transparent pixels); `mint saffron.png`, `tray_big*.png` and `teapot_small*.png` ship with clean native alpha (single component, zero strays) — all four bypass keying (stray-component removal + crop/resize only). The original flood pipeline eroded karkadeh's light-pink lid — owner flagged the result as looking bad; re-processed from source alpha 2026-12-13.
 3. **Crop + resize** — subject bbox + 8% padding, max-dim 360px, WebP q85.
 4. **Sliver fill** — interior transparent components ≤300px filled by multi-source BFS from visible neighbours (contour pinholes from resampling).
-5. **Programmatic audit** — per file: transparency %, interior hole components (BFS from border), low-transparency check. **All 21 pass:** zero unintended holes; pot-large and pot-abuarbaa keep their handle-loop gaps (2,191px / 2,078px — legitimate negative space). Vision pass on cream-composited sheets confirms silhouettes read cleanly.
+5. **Programmatic audit** — per file: transparency %, interior hole components (BFS from border), low-transparency check. **All 21 pass:** zero unintended holes; pot-large and pot-abuarbaa keep their handle-loop gaps (2,191px / 2,078px — legitimate negative space). mint-saffron's glass interior (mouth + headspace) is tinted with a pale sage sampled from its own liquid surface during processing — the owner's 2048px redraw leaves it transparent, which read as missing fill against the cream page at row size. Vision pass on cream-composited sheets confirms silhouettes read cleanly.
 
 Footer scene art (separate pipeline):
 
@@ -71,7 +71,7 @@ Mapping (menu → asset):
 |---|---|
 | شاي جسار / مدخن / أخضر / كرك — قزاز & ورق | `tea-jassar-*`, `tea-smoked-*`, `tea-green-*`, `tea-karak-*` |
 | شاي مغربي / شاي عراقي — قزاز & ورق | reuse `tea-jassar-glass` / `tea-jassar-paper` (owner: same drink in reality) |
-| نعناع وزعفران — قزاز & ورق | `mint-saffron` (pin-style cutout, native alpha, both rows) |
+| نعناع وزعفران — قزاز & ورق | `mint-saffron.webp` — pin-style cutout, native alpha with tinted glass interior, both rows |
 | قهوة سعودية | `sp-saudi` |
 | قهوة تركية | `sp-turkish` |
 | كركدية | `sp-karkadeh` (native source alpha) |
