@@ -53,6 +53,7 @@ web craft.
 - Owner layout directive (Dec 2026): «make all sections like the puff section, big item images» — teas, specialists, and pots/snacks converted from compact rows to the بف band's card style: big artwork (fixed ~96–150px media band, bottom-aligned), name under, prices under; tea cards show both vessel artworks (قزاز + ورق) side by side with their two price rows. Dotted leaders retired with the row layouts; all prices preserved exactly.
 - Where the owner's live instructions conflict with strict Canva page-1 fidelity, the owner's instructions win; prices still must never be invented.
 - Owner pricing + currency directive (Dec 2026): «add price 2 to بف» — all three بف variants priced at 2; «use the riyal symbol next to prices» — every price site-wide now carries the new official Saudi riyal sign ⃁ (U+20C1 SAUDI RIYAL SIGN, Unicode 17.0, approved by King Salman Feb 2025 via SAMA — distinct from the old ﷼ U+FDFC), placed per SAMA's usage rules to the left of the number with a space. Since no widespread font ships the glyph yet, the page self-hosts a 1.2 KB single-glyph subset (Noto Naskh Arabic → `assets/fonts/riyal-sign.woff2`, `'Riyal Sign'` @font-face gated to `unicode-range: U+20C1`) so the symbol renders on every device immediately.
+- Karak pricing (Dec 2026): owner — «karak is priced now at 7/8 glass 5/6 paper»; rendered per the site's large-first pair convention (subtitle «الأسعار: كبير / صغير»): قزاز ⃁ 8 / ⃁ 7, ورق ⃁ 6 / ⃁ 5 (karak replaces the default tea prices 7/6, 5/4).
 
 ## Capabilities and Constraints
 
