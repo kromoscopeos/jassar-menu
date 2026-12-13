@@ -34,7 +34,7 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 
 - `max-width:1060px`, centered, `dir="rtl"`, padding `clamp(16px,4vw,32px)`.
 - **Masthead:** title at reading start (right), brand lockup (plum rounded badge holding the café's logo mark + شاي جسار + SHAY JASSAR) at left edge — mirrored anchors, same baseline band. The badge exists because the logo is cream-on-cream and vanishes on the page ground without it.
-- **Teas:** compact one-line rows <720px → 4-column grid ≥720px — 7 items, 4+3 on desktop (شاي جسار / شاي مدخن / شاي أخضر / كرك / شاي مغربي / شاي عراقي / نعناع وزعفران). Each: glass row (قزاز) + paper row (ورق) with dotted leaders. The four core teas carry the café's real cup artwork (glass/paper per tea) at 26px mobile / 38px desktop; the three owner-moved items keep hand-drawn line-art cup icons sized to match the image rows.
+- **Teas:** compact one-line rows <720px → 4-column grid ≥720px — 7 items, 4+3 on desktop (شاي جسار / شاي مدخن / شاي أخضر / كرك / شاي مغربي / شاي عراقي / نعناع وزعفران). Each: glass row (قزاز) + paper row (ورق) with dotted leaders. All 7 show café artwork at 26px mobile / 38px desktop: the four core teas their own cup artwork; شاي مغربي and شاي عراقي reuse the red-tea (شاي جسار) glass/paper artwork per owner («they look the same in reality»); نعناع وزعفران uses its own pin-style mint-saffron illustration (green glass, both rows).
 - **Specialists & pots/snacks:** 1-col list <860px → 2-col ≥860px. Specialists (5): قهوة سعودية / قهوة تركية / كركدية / V60 / ايس تي — single-line rows with the café's real vessel artwork and dotted leaders (تجاي عراقي and نعناع وزعفران moved to the tea grid per owner). Pots & snacks: براد (real pot art), مكسرات مشكلة, كيك برتقال.
 - **بف:** photo-card band between pots/snacks and add-ons — 3 equal cards (جبن مالح / جبن شيدر / شيدر هالبينو), enamel-pin artwork ≤170px wide, name under each. No prices yet (owner pending).
 - **Add-ons:** centered heading, 2-col → 3-col grid with centered columns (symmetric, no gutter-hugging), no prices (per menu).
@@ -42,23 +42,23 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 
 ## Components
 
-- **Icon set (inline SVG, camel → plum on hover with 1px lift):** line-art glass/paper cup glyphs for the three tea items without café artwork (شاي مغربي، شاي عراقي، نعناع وزعفران), sized to match the image rows. Hand-authored paths; `role="img"` + Arabic `aria-label` on each.
-- **Product imagery:** café artwork composited on transparent WebP (see *Real assets*) — `.cup-img` (26/38px rows), `.item-img` (40px list rows), `.puff-img` (card band). Decorative `alt=""` (item names adjacent as text); explicit width/height prevent CLS. All images load eagerly — total image payload is ~460KB, and lazy-triggering proved unreliable in automated/in-app browsers (WhatsApp in-app webview audience).
+- **Icon set:** retired — no line-art menu-item glyphs remain; the last two (tea cups, then the براد ابو اربعة pot) were replaced with café artwork. Inline SVG survives only as decorative ornament dividers.
+- **Product imagery:** café artwork composited on transparent WebP (see *Real assets*) — `.cup-img` (26/38px rows), `.item-img` (40px list rows), `.puff-img` (card band). Decorative `alt=""` (item names adjacent as text); explicit width/height prevent CLS. All images load eagerly — total image payload is ~488KB, and lazy-triggering proved unreliable in automated/in-app browsers (WhatsApp in-app webview audience).
 - **Dotted leaders:** 1px dotted camel, `opacity:.6`, flex-grow between name and price.
 - **Ornament dividers:** fading rule + eight-point rosette (two rotated squares) between bands.
 - **Brand mark & favicon:** the café's own logo (`logo.webp`) inside a plum rounded badge; favicon is a plum cup glyph PNG (`favicon.png`).
 
 ## Real assets
 
-Source: the café's own library — `Pictures/tea/` (cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs, wide camel-on-dunes watercolor, lavender botanical corner art) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 24 WebPs + `favicon.png` in `assets/img/`: 19 menu-item assets, `logo`, the two footer-scene pieces (`camel-dunes`, `lavender-corner`), and 2 processed spares (`pot-small`, `snack-nuts-small`). The former Gemini-sprig `lavender.webp` was removed in favor of the café's real lavender artwork.
+Source: the café's own library — `Pictures/tea/` (cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs, wide camel-on-dunes watercolor, lavender botanical corner art, mint-saffron pin illustration, 4-compartment snack tray, enamel teapot pin) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 25 WebPs + `favicon.png` in `assets/img/`: 21 menu-item assets, `logo`, the two footer-scene pieces (`camel-dunes`, `lavender-corner`), and 1 processed spare (`pot-small`). The former Gemini-sprig `lavender.webp` was removed in favor of the café's real lavender artwork; the `snack-nuts-*` pair was superseded by the café's real 4-compartment tray.
 
 Pipeline (scripts in `~/.hermes/cache/scratch/teaproc/`):
 
 1. **Background removal** — flood fill from edges (RGB ≥ 245, tolerance), preserving any source alpha.
-2. **Plate pass** — where a light-gray serving plate survived the flood (dominant ring colour ≈ (230,230,230)), a second flood removes it. **Exception — karkadeh:** `hibiscus.png` ships with clean native binary alpha (83.6% opaque, zero semi-transparent pixels) and is used as-is (stray-component removal + crop/resize only). The original flood pipeline eroded its light-pink lid — owner flagged the result as looking bad; re-processed from source alpha 2026-12-13.
+2. **Plate pass** — where a light-gray serving plate survived the flood (dominant ring colour ≈ (230,230,230)), a second flood removes it. **Native-alpha exceptions — karkadeh, mint saffron, snack tray & abu-arbaa pot:** `hibiscus.png` ships with clean native binary alpha (83.6% opaque, zero semi-transparent pixels); `mint saffron.png`, `tray_big*.png` and `teapot_small*.png` ship with clean native alpha (single component, zero strays) — all four bypass keying (stray-component removal + crop/resize only). The original flood pipeline eroded karkadeh's light-pink lid — owner flagged the result as looking bad; re-processed from source alpha 2026-12-13.
 3. **Crop + resize** — subject bbox + 8% padding, max-dim 360px, WebP q85.
 4. **Sliver fill** — interior transparent components ≤300px filled by multi-source BFS from visible neighbours (contour pinholes from resampling).
-5. **Programmatic audit** — per file: transparency %, interior hole components (BFS from border), low-transparency check. **All 20 pass:** zero unintended holes; pot-large keeps its 2,191px handle-loop gap (legitimate negative space). Vision pass on cream-composited sheets confirms silhouettes read cleanly.
+5. **Programmatic audit** — per file: transparency %, interior hole components (BFS from border), low-transparency check. **All 21 pass:** zero unintended holes; pot-large and pot-abuarbaa keep their handle-loop gaps (2,191px / 2,078px — legitimate negative space). Vision pass on cream-composited sheets confirms silhouettes read cleanly.
 
 Footer scene art (separate pipeline):
 
@@ -70,13 +70,16 @@ Mapping (menu → asset):
 | Menu item | Asset |
 |---|---|
 | شاي جسار / مدخن / أخضر / كرك — قزاز & ورق | `tea-jassar-*`, `tea-smoked-*`, `tea-green-*`, `tea-karak-*` |
+| شاي مغربي / شاي عراقي — قزاز & ورق | reuse `tea-jassar-glass` / `tea-jassar-paper` (owner: same drink in reality) |
+| نعناع وزعفران — قزاز & ورق | `mint-saffron` (pin-style cutout, native alpha, both rows) |
 | قهوة سعودية | `sp-saudi` |
 | قهوة تركية | `sp-turkish` |
 | كركدية | `sp-karkadeh` (native source alpha) |
 | V60 | `v60-cup` (coffee-cup cutout from `coffee.png`) |
 | ايس تي | `sp-icedtea` |
 | براد | `pot-large` |
-| مكسرات مشكلة | `snack-nuts-large` |
+| براد ابو اربعة | `pot-abuarbaa` (enamel teapot pin cutout, native alpha) |
+| مكسرات مشكلة | `snack-tray` (4-compartment tray, native alpha; superseded `snack-nuts-*`) |
 | كيك برتقال | `snack-cake` |
 | بف ×3 | `puff-salty`, `puff-cheddar`, `puff-jalapeno` |
 | masthead badge | `logo` |
@@ -84,12 +87,11 @@ Mapping (menu → asset):
 | footer lavender corners | `lavender-corner` |
 | favicon | `favicon.png` |
 
-Note: puff/cake artwork is enamel-pin illustration style, not photography — owner asked for «photos»; style flagged for confirmation.
+Note: puff/cake, mint-saffron, snack-tray and abu-arbaa-pot artwork is enamel-pin illustration style, not photography — owner supplied these as the items' «photos»; style flagged for confirmation.
 
 ## Motion
 
-- Icon hover: color shift + `translateY(-1px)`.
-- `prefers-reduced-motion: reduce` disables transitions.
+- Static page: hover accents died with the icon set; the only transition left is the skip-link reveal (`top .2s ease`).
 - No entrance animations and no footer motion — a menu is read, not performed.
 
 ## Craft floor

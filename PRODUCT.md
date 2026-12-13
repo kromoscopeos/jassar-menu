@@ -47,6 +47,8 @@ web craft.
 
 - The café supplied a real asset library (`Pictures/tea/`, `Pictures/gen/`): all product imagery is now the café's own artwork (cups, vessels, puff pins, logo), and the footer uses the café's real wide camel-on-dunes watercolor + lavender botanical corner art — superseding the "recreate motifs generically" constraint for imagery.
 - Owner restructured content: اتاي مغربي → شاي مغربي and تجاي عراقي → شاي عراقي (renames); شاي عراقي + نعناع وزعفران moved into the tea grid (7 teas, 4+3 desktop); specialists trimmed to 5; a بف photo-card band added; the V60 icon re-sourced to a coffee-cup cutout.
+- Artwork reuse approved by owner: شاي مغربي + شاي عراقي display the red-tea (شاي جسار) glass/paper artwork («they look the same in reality»); نعناع وزعفران uses its own pin-style mint-saffron illustration. Tea line-art cup icons retired — every tea row now shows artwork.
+- Owner supplied the remaining café assets: the 4-compartment snack tray (مكسرات مشكلة) and the enamel abu-arbaa teapot (براد ابو اربعة) — the last line-art menu icon is gone; every illustrated menu item now shows café artwork.
 - Where the owner's live instructions conflict with strict Canva page-1 fidelity, the owner's instructions win; prices still must never be invented.
 
 ## Capabilities and Constraints
