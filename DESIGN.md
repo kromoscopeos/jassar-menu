@@ -50,7 +50,7 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 
 ## Real assets
 
-Source: the café's own library — `Pictures/tea/` (cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs, wide camel-on-dunes watercolor, lavender botanical corner art, mint-saffron pin illustration, 4-compartment snack tray, enamel teapot pin) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 25 WebPs + `favicon.png` in `assets/img/`: 21 menu-item assets, `logo`, the two footer-scene pieces (`camel-dunes`, `lavender-corner`), and 1 processed spare (`pot-small`). The former Gemini-sprig `lavender.webp` was removed in favor of the café's real lavender artwork; the `snack-nuts-*` pair was superseded by the café's real 4-compartment tray.
+Source: the café's own library — `Pictures/tea/` (cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs, wide camel-on-dunes watercolor, lavender botanical corner art, mint-saffron pin illustration, 4-compartment snack tray, enamel teapot pin) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 26 WebPs + `favicon.png` in `assets/img/`: 21 menu-item assets, `logo`, the three footer-scene pieces (`camel-dunes`, `lavender-corner-left`, `lavender-corner-right`), and 1 processed spare (`pot-small`). The former Gemini-sprig `lavender.webp` was removed in favor of the café's real lavender artwork; the `snack-nuts-*` pair was superseded by the café's real 4-compartment tray.
 
 Pipeline (scripts in `~/.hermes/cache/scratch/teaproc/`):
 
@@ -63,7 +63,7 @@ Pipeline (scripts in `~/.hermes/cache/scratch/teaproc/`):
 Footer scene art (separate pipeline):
 
 6. **Wide camel strip** (source 5632×704) — semi-alpha sky residue killed outside the camel columns, opaque distant-ridge tips preserved, smoothstep alpha fade over the bottom 18% so the dunes melt into the page; exported 2200×275.
-7. **Lavender corner** (botanical corner art, 2720×1530) — two-pass saturation keying against the white ground, then residue sweeps: faint warm-neutral haze and isolated low-saturation specks removed from the sky zone while saturated purple spikes (and their 2px halos) are protected; exported 711×400.
+7. **Lavender corners** (owner's heavy-variant pair, 2720×1530 each) — native-alpha sources: stray-component removal (<500px) + neutral-residue sweep (sat<0.20, alpha 6–169) with a 2px halo around purple-tinted pixels so the intentional pale-lavender depth wash survives; full-canvas export 711×400 each — `lavender-corner-left` / `lavender-corner-right`, placed unmirrored (the `scaleX(-1)` on the left corner is retired).
 
 Mapping (menu → asset):
 
