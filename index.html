@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شاي جسار — القائمة</title>
+<meta name="description" content="قائمة مشروبات شاي جسار: أنواع الشاي، القهوة المختصة، البراد، المكسرات والإضافات.">
+<meta name="theme-color" content="#f6f1e8">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_SA">
+<meta property="og:site_name" content="شاي جسار">
+<meta property="og:title" content="شاي جسار — القائمة">
+<meta property="og:description" content="قائمة مشروبات شاي جسار: أنواع الشاي، القهوة المختصة، البراد، المكسرات والإضافات.">
+<meta property="og:url" content="https://kromoscopeos.github.io/jassar-menu/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%235e3641'/%3E%3Cpath d='M9.5 9h13l-1.5 13.2a2.6 2.6 0 0 1-2.6 2.3h-4.8a2.6 2.6 0 0 1-2.6-2.3L9.5 9Z' fill='none' stroke='%23f6f1e8' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M11 14.2h10' stroke='%23f6f1e8' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* ============ tokens ============ */
+:root{
+  --cream:#f6f1e8;
+  --cream-2:#f2ebdc;
+  --line:#e4d8c6;
+  --plum:#5e3641;
+  --mauve:#7b6167;
+  --camel:#a9815c;
+  --camel-ink:#7d5c39;
+  --tan:#cca78c;
+  --lavender:#9b8797;
+  --font-display:"Aref Ruqaa",serif;
+  --font-body:"Cairo",system-ui,sans-serif;
+}
+
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scrollbar-color:var(--tan) var(--cream)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--cream)}
+::-webkit-scrollbar-thumb{background:var(--tan);border-radius:5px}
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:linear-gradient(180deg,var(--cream) 0%,var(--cream-2) 100%);
+  color:var(--plum);
+  font-family:var(--font-body);
+  font-size:16px;
+  line-height:1.6;
+  caret-color:var(--plum);
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--plum);color:var(--cream)}
+:focus-visible{outline:2px solid var(--plum);outline-offset:3px;border-radius:2px}
+.num{direction:ltr;unicode-bidi:isolate}
+
+.skip{
+  position:absolute;inset-inline-start:10px;top:-56px;z-index:10;
+  background:var(--plum);color:var(--cream);
+  padding:.5rem .95rem;border-radius:8px;font-size:.85rem;font-weight:600;
+  text-decoration:none;transition:top .2s ease;
+}
+.skip:focus{top:10px}
+
+.page{
+  max-width:1060px;
+  width:100%;
+  margin-inline:auto;
+  padding-inline:clamp(16px,4vw,32px);
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+main{flex:1}
+
+/* ============ masthead ============ */
+.masthead{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:1rem;
+  padding-block:clamp(1.5rem,4.5vw,2.6rem) clamp(.8rem,2.5vw,1.2rem);
+}
+.masthead-title{
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(2.1rem,6.5vw,3.7rem);
+  line-height:1.15;
+  color:var(--plum);
+}
+.lockup{display:flex;align-items:center;gap:.65rem;flex:none}
+.mark{width:clamp(38px,5vw,48px);height:auto;color:var(--plum);flex:none}
+.brand-ar{
+  display:block;
+  font-family:var(--font-display);
+  font-weight:700;
+  font-size:clamp(1rem,2.4vw,1.3rem);
+  line-height:1.25;
+  color:var(--plum);
+}
+.brand-en{
+  display:block;
+  font-weight:600;
+  font-size:.7rem;
+  letter-spacing:.26em;
+  color:var(--camel-ink);
+  margin-top:.1rem;
+}
+
+/* ============ bands ============ */
+.band{padding-block:clamp(1.4rem,4vw,2.4rem)}
+.band-note{
+  font-size:.8rem;
+  color:var(--mauve);
+  text-align:center;
+  margin-bottom:clamp(.9rem,2.5vw,1.4rem);
+}
+
+/* ---- tea grid ---- */
+.teas-grid{display:grid;grid-template-columns:1fr;gap:0}
+.tea{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  gap:.15rem .8rem;
+  padding-block:.62rem;
+  border-bottom:1px solid var(--line);
+}
+.tea:last-child{border-bottom:none}
+.tea-name{
+  font-weight:800;
+  font-size:1rem;
+  color:var(--plum);
+}
+.tea-cups{display:flex;gap:1rem;justify-self:end}
+.cup-row{
+  display:flex;
+  align-items:center;
+  gap:.4rem;
+  font-size:.8rem;
+  color:var(--mauve);
+}
+.cup-row .ico{width:19px;height:19px;color:var(--camel);flex:none;transition:color .18s ease,transform .18s ease}
+.cup-row:hover .ico{color:var(--plum);transform:translateY(-1px)}
+.cup-label{font-weight:600}
+.cup-row .price{font-weight:800;color:var(--camel-ink);font-size:.86rem}
+.cup-row .leader{display:none}
+
+@media(min-width:720px){
+  .teas-grid{grid-template-columns:repeat(3,1fr);gap:clamp(.8rem,2vw,1.4rem)}
+  .tea{
+    display:block;
+    padding:.35rem .2rem;
+    border-bottom:none;
+  }
+  .tea-name{
+    font-size:1.12rem;
+    padding-bottom:.45rem;
+    margin-bottom:.6rem;
+    border-bottom:1px solid var(--line);
+  }
+  .tea-cups{display:grid;gap:.5rem;justify-self:auto}
+  .cup-row{align-items:stretch;font-size:.84rem}
+  .cup-row .ico{align-self:center}
+  .cup-label,.cup-row .price{align-self:center}
+  .cup-row .leader{
+    display:block;
+    flex:1;
+    min-width:.6rem;
+    border-bottom:1px dotted var(--camel);
+    opacity:.6;
+    align-self:stretch;
+    margin:0 .35rem .34em;
+  }
+}
+@media(min-width:980px){
+  .teas-grid{grid-template-columns:repeat(5,1fr)}
+}
+
+/* ---- ornament divider ---- */
+.ornament{
+  display:flex;
+  align-items:center;
+  gap:.9rem;
+  padding-block:.2rem;
+}
+.ornament .rule{
+  flex:1;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--tan),transparent);
+}
+.ornament .star{width:15px;height:15px;color:var(--camel);flex:none;opacity:.85}
+
+/* ---- menu lists ---- */
+.menu-list{
+  display:grid;
+  gap:.6rem 2.4rem;
+  list-style:none;
+}
+@media(min-width:860px){
+  .menu-list{grid-template-columns:1fr 1fr}
+}
+.menu-item{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  padding-block:.3rem;
+}
+.item-icon{width:30px;height:30px;color:var(--camel);flex:none;transition:color .18s ease,transform .18s ease}
+.menu-item:hover .item-icon{color:var(--plum);transform:translateY(-1px)}
+.item-name{font-weight:700;font-size:1rem;color:var(--plum)}
+.item-sub{font-weight:400;font-size:.78rem;color:var(--mauve);margin-inline-start:.45rem}
+.menu-item .leader{
+  flex:1;
+  min-width:.8rem;
+  border-bottom:1px dotted var(--camel);
+  opacity:.6;
+  align-self:stretch;
+  margin:0 .35rem .38em;
+}
+/* two-tier rows: center the leader with the name, not the bottom price line */
+.menu-item:has(.item-prices:not(.inline)) .leader{
+  align-self:center;
+  margin:0 .35rem;
+}
+.item-prices{display:flex;flex-direction:column;gap:.28rem;flex:none}
+.price-set{display:flex;align-items:center;gap:.35rem;font-size:.8rem}
+.price-set .ico{width:16px;height:16px;color:var(--camel)}
+.price-set .num{font-weight:800;color:var(--camel-ink);font-size:.86rem}
+.item-prices.inline{flex-direction:row;flex-wrap:wrap;gap:.3rem .85rem;justify-content:flex-end}
+.size-price{font-size:.82rem;color:var(--mauve);white-space:nowrap}
+.size-price b{font-weight:800;color:var(--camel-ink);margin-inline-start:.3rem}
+.price{font-weight:800;color:var(--camel-ink);font-size:.96rem;flex:none}
+
+/* ---- add-ons ---- */
+.addons-band{text-align:center}
+.addons-title{
+  font-weight:800;
+  font-size:1.4rem;
+  color:var(--plum);
+  margin-bottom:1rem;
+}
+.addons-list{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:.45rem 2.2rem;
+  list-style:none;
+  max-width:620px;
+  margin-inline:auto;
+  text-align:start;
+}
+@media(min-width:720px){
+  .addons-list{grid-template-columns:repeat(3,1fr)}
+}
+.addons-list li{
+  font-size:.92rem;
+  font-weight:600;
+  color:var(--plum);
+  padding-block:.15rem;
+}
+
+/* ---- horizon footer ---- */
+.horizon{margin-top:clamp(.6rem,2vw,1.4rem)}
+.horizon svg{
+  display:block;
+  width:100%;
+  height:clamp(120px,20vw,175px);
+}
+.sprig{
+  transform-box:fill-box;
+  transform-origin:50% 100%;
+  animation:sway 7s ease-in-out infinite alternate;
+  animation-delay:var(--d,0s);
+}
+@keyframes sway{
+  from{transform:rotate(-1.4deg)}
+  to{transform:rotate(1.8deg)}
+}
+@media(prefers-reduced-motion:reduce){
+  .sprig{animation:none}
+  .cup-row .ico,.item-icon{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#menu">تخطَّ إلى القائمة</a>
+
+<div class="page">
+
+  <header class="masthead">
+    <h1 class="masthead-title">القائمة</h1>
+    <div class="lockup">
+      <svg class="mark" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+        <path d="M15 3.8h18L44.2 15v18L33 44.2H15L3.8 33V15L15 3.8Z"/>
+        <path d="M17.2 17h13.6l-1.35 11.9a2.8 2.8 0 0 1-2.78 2.5h-5.34a2.8 2.8 0 0 1-2.78-2.5L17.2 17Z"/>
+        <path d="M18.8 22.2h10.4" stroke-linecap="round"/>
+        <path d="M16.4 34.6h15.2" stroke-linecap="round"/>
+      </svg>
+      <div class="lockup-text">
+        <span class="brand-ar">شاي جسار</span>
+        <span class="brand-en">SHAY JASSAR</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="menu">
+
+    <!-- ===== tea columns ===== -->
+    <section class="band teas-band" aria-label="أنواع الشاي">
+      <p class="band-note">الأسعار: كبير / صغير</p>
+      <div class="teas-grid">
+
+        <article class="tea">
+          <h2 class="tea-name">شاي جسار</h2>
+          <div class="tea-cups">
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب قزاز">
+                <path d="M7 3.8h10l-1.1 15a2 2 0 0 1-2 1.9h-3.8a2 2 0 0 1-2-1.9L7 3.8Z"/>
+                <path d="M7.9 9.6h8.2"/>
+              </svg>
+              <span class="cup-label">قزاز</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">7 / 6</span>
+            </div>
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب ورق">
+                <path d="M6.2 5h11.6l-.9 2.3H7.1L6.2 5Z"/>
+                <path d="M7.3 7.3 8.4 19.3a2 2 0 0 0 2 1.8h3.2a2 2 0 0 0 2-1.8L16.7 7.3"/>
+                <path d="M7.9 11.9h8.2"/>
+              </svg>
+              <span class="cup-label">ورق</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">5 / 4</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tea">
+          <h2 class="tea-name">شاي مدخن</h2>
+          <div class="tea-cups">
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب قزاز">
+                <path d="M7 3.8h10l-1.1 15a2 2 0 0 1-2 1.9h-3.8a2 2 0 0 1-2-1.9L7 3.8Z"/>
+                <path d="M7.9 9.6h8.2"/>
+              </svg>
+              <span class="cup-label">قزاز</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">7 / 6</span>
+            </div>
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب ورق">
+                <path d="M6.2 5h11.6l-.9 2.3H7.1L6.2 5Z"/>
+                <path d="M7.3 7.3 8.4 19.3a2 2 0 0 0 2 1.8h3.2a2 2 0 0 0 2-1.8L16.7 7.3"/>
+                <path d="M7.9 11.9h8.2"/>
+              </svg>
+              <span class="cup-label">ورق</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">5 / 4</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tea">
+          <h2 class="tea-name">شاي أخضر</h2>
+          <div class="tea-cups">
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب قزاز">
+                <path d="M7 3.8h10l-1.1 15a2 2 0 0 1-2 1.9h-3.8a2 2 0 0 1-2-1.9L7 3.8Z"/>
+                <path d="M7.9 9.6h8.2"/>
+              </svg>
+              <span class="cup-label">قزاز</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">7 / 6</span>
+            </div>
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب ورق">
+                <path d="M6.2 5h11.6l-.9 2.3H7.1L6.2 5Z"/>
+                <path d="M7.3 7.3 8.4 19.3a2 2 0 0 0 2 1.8h3.2a2 2 0 0 0 2-1.8L16.7 7.3"/>
+                <path d="M7.9 11.9h8.2"/>
+              </svg>
+              <span class="cup-label">ورق</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">5 / 4</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tea">
+          <h2 class="tea-name">كرك</h2>
+          <div class="tea-cups">
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب قزاز">
+                <path d="M7 3.8h10l-1.1 15a2 2 0 0 1-2 1.9h-3.8a2 2 0 0 1-2-1.9L7 3.8Z"/>
+                <path d="M7.9 9.6h8.2"/>
+              </svg>
+              <span class="cup-label">قزاز</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">7 / 6</span>
+            </div>
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب ورق">
+                <path d="M6.2 5h11.6l-.9 2.3H7.1L6.2 5Z"/>
+                <path d="M7.3 7.3 8.4 19.3a2 2 0 0 0 2 1.8h3.2a2 2 0 0 0 2-1.8L16.7 7.3"/>
+                <path d="M7.9 11.9h8.2"/>
+              </svg>
+              <span class="cup-label">ورق</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">5 / 4</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="tea">
+          <h2 class="tea-name">اتاي مغربي</h2>
+          <div class="tea-cups">
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب قزاز">
+                <path d="M7 3.8h10l-1.1 15a2 2 0 0 1-2 1.9h-3.8a2 2 0 0 1-2-1.9L7 3.8Z"/>
+                <path d="M7.9 9.6h8.2"/>
+              </svg>
+              <span class="cup-label">قزاز</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">7 / 6</span>
+            </div>
+            <div class="cup-row">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب ورق">
+                <path d="M6.2 5h11.6l-.9 2.3H7.1L6.2 5Z"/>
+                <path d="M7.3 7.3 8.4 19.3a2 2 0 0 0 2 1.8h3.2a2 2 0 0 0 2-1.8L16.7 7.3"/>
+                <path d="M7.9 11.9h8.2"/>
+              </svg>
+              <span class="cup-label">ورق</span>
+              <span class="leader" aria-hidden="true"></span>
+              <span class="price num">5 / 4</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <div class="ornament" aria-hidden="true">
+      <span class="rule"></span>
+      <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1"/>
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/>
+      </svg>
+      <span class="rule"></span>
+    </div>
+
+    <!-- ===== specialists ===== -->
+    <section class="band" aria-label="مشروبات مختصة">
+      <ul class="menu-list">
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="دلة">
+            <circle cx="12.6" cy="2.7" r=".95"/>
+            <path d="M10.4 9.5 12.6 4l2.2 5.5"/>
+            <path d="M10 9.5h5.2c1 1.4 1.7 2.9 1.7 4.7 0 2.8-2 4.7-4.3 4.7s-4.3-1.9-4.3-4.7c0-1.8.7-3.3 1.7-4.7Z"/>
+            <path d="M16.7 13.3c1.9-.3 3.1-1.1 3.7-2.6"/>
+            <path d="M8.1 11.9c-1.7-.5-2.9.1-3.2 1.2-.3 1.2.5 2.2 1.6 2.6"/>
+            <path d="M10.5 18.9 10.1 21.5h5l-.4-2.6"/>
+          </svg>
+          <span class="item-name">قهوة سعودية<span class="item-sub">دلة مع التمر</span></span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="price num">12</span>
+        </li>
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ركوة">
+            <path d="M8.4 9.8h7.2l-.9 8.1a1.9 1.9 0 0 1-1.9 1.7h-1.6a1.9 1.9 0 0 1-1.9-1.7L8.4 9.8Z"/>
+            <path d="M7.4 9.8h9.2"/>
+            <path d="M9.8 9.8c.2-1.9 1-2.9 2.2-2.9s2 1 2.2 2.9"/>
+            <path d="M8.7 11.8c-1.3.1-2.1.9-2.2 2.2"/>
+            <path d="M16.3 10.8 20.4 5.4"/>
+            <circle cx="20.7" cy="5.1" r=".95"/>
+          </svg>
+          <span class="item-name">قهوة تركية</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="price num">7</span>
+        </li>
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="V60">
+            <path d="M6.4 4.2h11.2l-4.1 5.2h-3L6.4 4.2Z"/>
+            <path d="M9.6 9.4h4.8l-.5 2.8h-3.8l-.5-2.8Z"/>
+            <path d="M8.2 14h7.6l-.7 5.4a1.7 1.7 0 0 1-1.7 1.5h-3.1a1.7 1.7 0 0 1-1.7-1.5L8.2 14Z"/>
+          </svg>
+          <span class="item-name">V60<span class="item-sub">كبير / صغير</span></span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="price num">9</span>
+        </li>
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="برطمان كركدية">
+            <rect x="7" y="7.2" width="10" height="12.8" rx="2.6"/>
+            <path d="M6.4 5.4h11.2"/>
+            <path d="M8.4 12.4h7.2"/>
+          </svg>
+          <span class="item-name">كركدية</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="price num">10</span>
+        </li>
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="ايس تي">
+            <path d="M7.6 4.6h8.8l-1 14.6a1.9 1.9 0 0 1-1.9 1.8h-3a1.9 1.9 0 0 1-1.9-1.8L7.6 4.6Z"/>
+            <path d="M14.4 2.8 13.2 7.4"/>
+            <rect x="9.2" y="9.2" width="2.7" height="2.7" rx=".6" transform="rotate(12 10.55 10.55)"/>
+            <rect x="11.8" y="13" width="2.5" height="2.5" rx=".6" transform="rotate(-10 13.05 14.25)"/>
+          </svg>
+          <span class="item-name">ايس تي</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="price num">10</span>
+        </li>
+
+        <li class="menu-item">
+          <span class="item-name">تجاي عراقي</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="item-prices">
+            <span class="price-set">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب قزاز">
+                <path d="M7 3.8h10l-1.1 15a2 2 0 0 1-2 1.9h-3.8a2 2 0 0 1-2-1.9L7 3.8Z"/>
+                <path d="M7.9 9.6h8.2"/>
+              </svg>
+              <span class="num">7 / 6</span>
+            </span>
+            <span class="price-set">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب ورق">
+                <path d="M6.2 5h11.6l-.9 2.3H7.1L6.2 5Z"/>
+                <path d="M7.3 7.3 8.4 19.3a2 2 0 0 0 2 1.8h3.2a2 2 0 0 0 2-1.8L16.7 7.3"/>
+                <path d="M7.9 11.9h8.2"/>
+              </svg>
+              <span class="num">5 / 4</span>
+            </span>
+          </span>
+        </li>
+
+        <li class="menu-item">
+          <span class="item-name">نعناع وزعفران</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="item-prices">
+            <span class="price-set">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب قزاز">
+                <path d="M7 3.8h10l-1.1 15a2 2 0 0 1-2 1.9h-3.8a2 2 0 0 1-2-1.9L7 3.8Z"/>
+                <path d="M7.9 9.6h8.2"/>
+              </svg>
+              <span class="num">7 / 6</span>
+            </span>
+            <span class="price-set">
+              <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كوب ورق">
+                <path d="M6.2 5h11.6l-.9 2.3H7.1L6.2 5Z"/>
+                <path d="M7.3 7.3 8.4 19.3a2 2 0 0 0 2 1.8h3.2a2 2 0 0 0 2-1.8L16.7 7.3"/>
+                <path d="M7.9 11.9h8.2"/>
+              </svg>
+              <span class="num">5 / 4</span>
+            </span>
+          </span>
+        </li>
+
+      </ul>
+    </section>
+
+    <div class="ornament" aria-hidden="true">
+      <span class="rule"></span>
+      <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1"/>
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/>
+      </svg>
+      <span class="rule"></span>
+    </div>
+
+    <!-- ===== pots & snacks ===== -->
+    <section class="band" aria-label="البراد والمقبلات">
+      <ul class="menu-list">
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="براد">
+            <circle cx="12" cy="4.6" r=".9"/>
+            <path d="M9.6 8.6c.4-1.8 1.3-2.8 2.4-2.8s2 1 2.4 2.8"/>
+            <path d="M9.2 8.6h5.6c1.4 1.4 2.2 3.1 2.2 5.1 0 3.4-2.3 5.6-5 5.6s-5-2.2-5-5.6c0-2 .8-3.7 2.2-5.1Z"/>
+            <path d="M15.9 11.9c1.8-.4 3 .2 3.4 1.4.3 1.1-.3 2.1-1.4 2.5"/>
+            <path d="M8.1 11.4c-1.8-.6-3.2-.2-3.8 1-.5 1.1 0 2.3 1.2 2.9"/>
+            <path d="M9.5 19.3 9.1 21.6h5.8l-.4-2.3"/>
+          </svg>
+          <span class="item-name">براد</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="item-prices inline">
+            <span class="size-price">كبير <b class="num">20</b></span>
+            <span class="size-price">وسط <b class="num">17</b></span>
+            <span class="size-price">صغير <b class="num">14</b></span>
+          </span>
+        </li>
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="براد">
+            <circle cx="12" cy="4.6" r=".9"/>
+            <path d="M9.6 8.6c.4-1.8 1.3-2.8 2.4-2.8s2 1 2.4 2.8"/>
+            <path d="M9.2 8.6h5.6c1.4 1.4 2.2 3.1 2.2 5.1 0 3.4-2.3 5.6-5 5.6s-5-2.2-5-5.6c0-2 .8-3.7 2.2-5.1Z"/>
+            <path d="M15.9 11.9c1.8-.4 3 .2 3.4 1.4.3 1.1-.3 2.1-1.4 2.5"/>
+            <path d="M8.1 11.4c-1.8-.6-3.2-.2-3.8 1-.5 1.1 0 2.3 1.2 2.9"/>
+            <path d="M9.5 19.3 9.1 21.6h5.8l-.4-2.3"/>
+          </svg>
+          <span class="item-name">براد ابو اربعة</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="price num">7</span>
+        </li>
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="صحن مكسرات">
+            <ellipse cx="12" cy="17" rx="7.6" ry="2.4"/>
+            <circle cx="8.8" cy="12.9" r="2.1"/>
+            <circle cx="13.7" cy="12.1" r="2.3"/>
+            <circle cx="11.9" cy="15.1" r="1.8"/>
+          </svg>
+          <span class="item-name">مكسرات مشكلة</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="item-prices inline">
+            <span class="size-price">كبير <b class="num">7</b></span>
+            <span class="size-price">صغير <b class="num">5</b></span>
+          </span>
+        </li>
+
+        <li class="menu-item">
+          <svg class="item-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="كيك برتقال">
+            <path d="M5.4 18.9h13.2"/>
+            <path d="M6.2 18.3 12 6.5l5.8 11.8H6.2Z"/>
+            <path d="M8.3 14.1h7.4"/>
+            <path d="M9.6 11h4.8"/>
+            <circle cx="12" cy="4.7" r="1.8"/>
+            <path d="M12 2.9v3.6M10.2 4.7h3.6"/>
+          </svg>
+          <span class="item-name">كيك برتقال</span>
+          <span class="leader" aria-hidden="true"></span>
+          <span class="price num">5</span>
+        </li>
+
+      </ul>
+    </section>
+
+    <div class="ornament" aria-hidden="true">
+      <span class="rule"></span>
+      <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1"/>
+        <rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/>
+      </svg>
+      <span class="rule"></span>
+    </div>
+
+    <!-- ===== add-ons ===== -->
+    <section class="band addons-band" aria-label="الإضافات">
+      <h2 class="addons-title">الإضافات</h2>
+      <ul class="addons-list">
+        <li>نعناع</li>
+        <li>حبق</li>
+        <li>زعتر</li>
+        <li>شيح</li>
+        <li>خزامة</li>
+        <li>سكر استيفيا</li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ===== desert horizon ===== -->
+  <footer class="horizon" aria-hidden="true">
+    <svg viewBox="0 0 1200 240" preserveAspectRatio="xMidYMax slice">
+      <!-- far dune -->
+      <path d="M0 240v-64c190-26 350-30 530-12 190 19 430 13 670-19v95H0Z" fill="#cca78c" opacity=".45"/>
+      <!-- near dune -->
+      <path d="M0 240v-40c230-33 430-27 610-6 180 21 380 15 590-15v61H0Z" fill="#a9815c" opacity=".38"/>
+
+      <!-- camel -->
+      <g fill="#5e3641">
+        <rect x="611" y="161" width="4" height="31" rx="2"/>
+        <rect x="622.5" y="161" width="4" height="31" rx="2"/>
+        <rect x="649.5" y="161" width="4" height="31" rx="2"/>
+        <rect x="661" y="161" width="4" height="31" rx="2"/>
+        <ellipse cx="638" cy="152" rx="35" ry="15.5"/>
+        <path d="M621 142c3-17 21-24 34-16 7 4 10 11 9 17-14-10-30-10-43-1Z"/>
+      </g>
+      <path d="M610 157c-11-11-16-28-12-44 2-8 7-14 14-16" stroke="#5e3641" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g fill="#5e3641">
+        <ellipse cx="603" cy="94" rx="10.5" ry="5.8" transform="rotate(-20 603 94)"/>
+        <path d="M609 86.5c1.5-2.5 4-3 5.5-1.5-1 2-3 3.5-5.5 3.5Z"/>
+      </g>
+      <path d="M672 145c6 4 7 11 4 18" stroke="#5e3641" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <ellipse cx="676" cy="165" rx="2.6" ry="4.4" fill="#5e3641"/>
+
+      <!-- lavender sprigs — right of camel -->
+      <g class="sprig" style="--d:0s">
+        <path d="M842 240c-2-32 2-58 10-80" stroke="#7b6167" stroke-width="2" fill="none"/>
+        <ellipse cx="852" cy="158" rx="3.2" ry="5.4" fill="#9b8797"/>
+        <ellipse cx="847" cy="169" rx="2.8" ry="4.6" fill="#9b8797" opacity=".85"/>
+        <ellipse cx="854" cy="171" rx="2.6" ry="4.2" fill="#7b6167" opacity=".6"/>
+        <ellipse cx="848" cy="181" rx="2.4" ry="3.8" fill="#9b8797" opacity=".7"/>
+        <ellipse cx="855" cy="184" rx="2.2" ry="3.4" fill="#9b8797" opacity=".55"/>
+      </g>
+      <g class="sprig" style="--d:-2.5s">
+        <path d="M884 240c0-26 4-48 12-66" stroke="#7b6167" stroke-width="2" fill="none"/>
+        <ellipse cx="896" cy="172" rx="3" ry="5" fill="#9b8797"/>
+        <ellipse cx="891" cy="182" rx="2.6" ry="4.2" fill="#7b6167" opacity=".6"/>
+        <ellipse cx="898" cy="184" rx="2.4" ry="4" fill="#9b8797" opacity=".8"/>
+        <ellipse cx="892" cy="193" rx="2.2" ry="3.6" fill="#9b8797" opacity=".6"/>
+      </g>
+      <g class="sprig" style="--d:-5s">
+        <path d="M928 240c-1-20 2-38 8-52" stroke="#7b6167" stroke-width="2" fill="none"/>
+        <ellipse cx="936" cy="186" rx="2.8" ry="4.6" fill="#9b8797"/>
+        <ellipse cx="932" cy="195" rx="2.4" ry="3.8" fill="#9b8797" opacity=".8"/>
+        <ellipse cx="938" cy="197" rx="2.2" ry="3.4" fill="#7b6167" opacity=".55"/>
+      </g>
+
+      <!-- lavender sprigs — left of camel -->
+      <g class="sprig" style="--d:-1.2s">
+        <path d="M358 240c2-32-2-58-10-80" stroke="#7b6167" stroke-width="2" fill="none"/>
+        <ellipse cx="348" cy="158" rx="3.2" ry="5.4" fill="#9b8797"/>
+        <ellipse cx="353" cy="169" rx="2.8" ry="4.6" fill="#9b8797" opacity=".85"/>
+        <ellipse cx="346" cy="171" rx="2.6" ry="4.2" fill="#7b6167" opacity=".6"/>
+        <ellipse cx="352" cy="181" rx="2.4" ry="3.8" fill="#9b8797" opacity=".7"/>
+        <ellipse cx="345" cy="184" rx="2.2" ry="3.4" fill="#9b8797" opacity=".55"/>
+      </g>
+      <g class="sprig" style="--d:-3.8s">
+        <path d="M316 240c0-26-4-48-12-66" stroke="#7b6167" stroke-width="2" fill="none"/>
+        <ellipse cx="304" cy="172" rx="3" ry="5" fill="#9b8797"/>
+        <ellipse cx="309" cy="182" rx="2.6" ry="4.2" fill="#7b6167" opacity=".6"/>
+        <ellipse cx="302" cy="184" rx="2.4" ry="4" fill="#9b8797" opacity=".8"/>
+        <ellipse cx="308" cy="193" rx="2.2" ry="3.6" fill="#9b8797" opacity=".6"/>
+      </g>
+      <g class="sprig" style="--d:-6.1s">
+        <path d="M272 240c1-20-2-38-8-52" stroke="#7b6167" stroke-width="2" fill="none"/>
+        <ellipse cx="264" cy="186" rx="2.8" ry="4.6" fill="#9b8797"/>
+        <ellipse cx="268" cy="195" rx="2.4" ry="3.8" fill="#9b8797" opacity=".8"/>
+        <ellipse cx="262" cy="197" rx="2.2" ry="3.4" fill="#7b6167" opacity=".55"/>
+      </g>
+    </svg>
+  </footer>
+
+</div>
+</body>
+</html>
