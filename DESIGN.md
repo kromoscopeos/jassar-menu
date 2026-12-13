@@ -8,9 +8,9 @@ A printed café menu carried onto the web. The menu **is** the first viewport: n
 - **Own-world rule:** every structural motif is authored for this page (dotted leaders, rosette dividers, desert horizon, fallback icon set). Product imagery comes from the café's own asset library (see *Real assets*). No stock imagery, no emoji, no Canva exports (export was permission-blocked; content extracted via Canva MCP `READ_DESIGN` + vision analysis of the page thumbnail).
 - **Source of truth:** design `DAHK6lMY35s` page 1 (`PBxQn5hmSzV1Mrk8`). Page 1 only, per owner.
 
-## Palette
+## Colors
 
-Extracted from the menu thumbnail (PIL palette + vision pass):
+Extracted from the menu thumbnail (PIL palette + vision pass); values as implemented in `:root`:
 
 | Token | Hex | Role |
 |---|---|---|
@@ -19,7 +19,7 @@ Extracted from the menu thumbnail (PIL palette + vision pass):
 | `--mauve` | `#7b6167` | secondary text (cup labels, notes) |
 | `--camel` / `--camel-ink` | `#a9815c` / `#7d5c39` | icons, leaders, dunes / prices |
 | `--tan` | `#cca78c` | near dune, scrollbar thumb |
-| `--lavender` | `#9b8797` | footer florals **only** |
+| `--lavender` | `#9b8797` | footer floral family — footer sprigs are now the café's real lavender artwork |
 
 Cream dominates (~85%); plum carries all reading weight; lavender never leaves the footer.
 
@@ -50,12 +50,12 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 
 ## Real assets
 
-Source: the café's own library — `Pictures/tea/` (41 PNGs: cups, glasses, dallah, cezve, karkadeh, iced tea, pots, nuts, cake, logo) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 20 sources processed to `assets/img/*.webp` (+ `favicon.png`); `pot-small` and `snack-nuts-small` are processed spares.
+Source: the café's own library — `Pictures/tea/` (41 PNGs: cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 22 sources processed to `assets/img/*.webp` (+ `favicon.png`): 20 menu-item assets + `v60-cup` (from `green tea paper 2.png`, gray-plate flood) + `lavender` (Gemini sprig illustration, white-keyed with soft ramp); `pot-small` and `snack-nuts-small` are processed spares.
 
 Pipeline (scripts in `~/.hermes/cache/scratch/teaproc/`):
 
 1. **Background removal** — flood fill from edges (RGB ≥ 245, tolerance), preserving any source alpha.
-2. **Plate pass** — where a light-gray serving plate survived the flood (dominant ring colour ≈ (230,230,230)), a second flood removes it; karkadeh's gradient plate uses a light-neutral criterion (`min>135, max−min<50`) that cannot reach the dark-maroon can.
+2. **Plate pass** — where a light-gray serving plate survived the flood (dominant ring colour ≈ (230,230,230)), a second flood removes it. **Exception — karkadeh:** `hibiscus.png` ships with clean native binary alpha (83.6% opaque, zero semi-transparent pixels) and is used as-is (stray-component removal + crop/resize only). The original flood pipeline eroded its light-pink lid — owner flagged the result as looking bad; re-processed from source alpha 2026-12-13.
 3. **Crop + resize** — subject bbox + 8% padding, max-dim 360px, WebP q85.
 4. **Sliver fill** — interior transparent components ≤300px filled by multi-source BFS from visible neighbours (contour pinholes from resampling).
 5. **Programmatic audit** — per file: transparency %, interior hole components (BFS from border), low-transparency check. **All 20 pass:** zero unintended holes; pot-large keeps its 2,191px handle-loop gap (legitimate negative space). Vision pass on cream-composited sheets confirms silhouettes read cleanly.
@@ -67,13 +67,15 @@ Mapping (menu → asset):
 | شاي جسار / مدخن / أخضر / كرك — قزاز & ورق | `tea-jassar-*`, `tea-smoked-*`, `tea-green-*`, `tea-karak-*` |
 | قهوة سعودية | `sp-saudi` |
 | قهوة تركية | `sp-turkish` |
-| كركدية | `sp-karkadeh` |
+| كركدية | `sp-karkadeh` (native source alpha) |
+| V60 | `v60-cup` |
 | ايس تي | `sp-icedtea` |
 | براد | `pot-large` |
 | مكسرات مشكلة | `snack-nuts-large` |
 | كيك برتقال | `snack-cake` |
 | بف ×3 | `puff-salty`, `puff-cheddar`, `puff-jalapeno` |
 | masthead badge | `logo` |
+| footer lavender clusters | `lavender` |
 | favicon | `favicon.png` |
 
 Note: puff/cake artwork is enamel-pin illustration style, not photography — owner asked for «photos»; style flagged for confirmation.
