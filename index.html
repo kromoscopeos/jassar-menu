@@ -120,62 +120,38 @@ main{flex:1}
   margin-bottom:clamp(.9rem,2.5vw,1.4rem);
 }
 
-/* ---- tea grid ---- */
-.teas-grid{display:grid;grid-template-columns:1fr;gap:0}
-.tea{
+/* ---- item cards — all sections, puff-band style ---- */
+.menu-cards{
   display:grid;
-  grid-template-columns:1fr auto;
-  align-items:center;
-  gap:.15rem .8rem;
-  padding-block:.62rem;
-  border-bottom:1px solid var(--line);
+  grid-template-columns:repeat(2,1fr);
+  gap:clamp(1.05rem,3vw,1.9rem) clamp(.7rem,2vw,1.3rem);
+  list-style:none;
+  text-align:center;
 }
-.tea:last-child{border-bottom:none}
-.tea-name{
-  font-weight:800;
-  font-size:1rem;
-  color:var(--plum);
+.menu-card{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.card-media{
+  display:flex;align-items:flex-end;justify-content:center;
+  gap:clamp(.4rem,1.4vw,.9rem);
+  height:clamp(96px,14vw,150px);
 }
-.tea-cups{display:flex;gap:1rem;justify-self:end}
-.cup-row{
-  display:flex;
-  align-items:center;
-  gap:.55rem;
-  font-size:.8rem;
-  color:var(--mauve);
+.card-media img{height:100%;width:auto;max-width:100%;object-fit:contain;object-position:center bottom}
+.card-name{font-weight:700;font-size:.98rem;line-height:1.4;color:var(--plum)}
+.card-sub{display:block;font-weight:400;font-size:.76rem;color:var(--mauve)}
+.card-price{font-weight:800;color:var(--camel-ink);font-size:.92rem}
+.card-prices{display:flex;flex-direction:column;gap:.22rem;font-size:.8rem;color:var(--mauve)}
+.card-prices .row{display:flex;justify-content:center;gap:1.05rem}
+.card-prices .row>span:first-child{font-weight:600}
+.card-prices.inline{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:.35rem 1.1rem}
+@media(max-width:719px){
+  /* odd last card centers itself in the 2-col grid */
+  .menu-cards>.menu-card:nth-child(odd):last-child{grid-column:1/-1;justify-self:center;width:min(100%,16rem)}
 }
-.cup-row .cup-img{height:26px;width:36px;object-fit:contain;flex:none}
-/* atay keeps line-art cups (no asset): same 36px icon box so prices align across rows */
-.cup-label{font-weight:600}
-.cup-row .price{font-weight:800;color:var(--camel-ink);font-size:.86rem}
-.cup-row .leader{display:none}
-
 @media(min-width:720px){
-  .teas-grid{grid-template-columns:repeat(4,1fr);gap:clamp(.8rem,2vw,1.4rem)}
-  .tea{
-    display:block;
-    padding:.35rem .2rem;
-    border-bottom:none;
-  }
-  .tea-name{
-    font-size:1.12rem;
-    padding-bottom:.45rem;
-    margin-bottom:.6rem;
-    border-bottom:1px solid var(--line);
-  }
-  .tea-cups{display:grid;gap:.5rem;justify-self:auto}
-  .cup-row{align-items:stretch;font-size:.84rem}
-  .cup-row .cup-img{height:38px;width:56px}
-  .cup-label,.cup-row .price{align-self:center}
-  .cup-row .leader{
-    display:block;
-    flex:1;
-    min-width:.6rem;
-    border-bottom:1px dotted var(--camel);
-    opacity:.6;
-    align-self:stretch;
-    margin:0 .35rem .34em;
-  }
+  .teas-grid,.pots-grid{grid-template-columns:repeat(4,1fr)}
+  .specialists-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:860px){
+  .specialists-grid{grid-template-columns:repeat(5,1fr)}
 }
 
 /* ---- ornament divider ---- */
@@ -192,34 +168,7 @@ main{flex:1}
 }
 .ornament .star{width:18px;height:18px;color:var(--camel);flex:none}
 
-/* ---- menu lists ---- */
-.menu-list{
-  display:grid;
-  gap:.6rem 2.4rem;
-  list-style:none;
-}
-@media(min-width:860px){
-  .menu-list{grid-template-columns:1fr 1fr}
-}
-.menu-item{
-  display:flex;
-  align-items:center;
-  gap:.6rem;
-  padding-block:.3rem;
-}
-.item-img{height:40px;width:auto;max-width:88px;object-fit:contain;flex:none}
-.item-name{font-weight:700;font-size:1rem;color:var(--plum)}
-.item-sub{font-weight:400;font-size:.78rem;color:var(--mauve);margin-inline-start:.45rem}
-.menu-item .leader{
-  flex:1;
-  min-width:.8rem;
-  border-bottom:1px dotted var(--camel);
-  opacity:.6;
-  align-self:stretch;
-  margin:0 .35rem .38em;
-}
-.item-prices{display:flex;flex-direction:column;gap:.28rem;flex:none}
-.item-prices.inline{flex-direction:row;flex-wrap:wrap;gap:.35rem 1.15rem;justify-content:flex-end}
+/* ---- prices ---- */
 .size-price{font-size:.82rem;color:var(--mauve);white-space:nowrap}
 .size-price b{font-weight:800;color:var(--camel-ink);margin-inline-start:.3rem}
 .price{font-weight:800;color:var(--camel-ink);font-size:.96rem;flex:none}
@@ -314,131 +263,89 @@ main{flex:1}
     <!-- ===== tea columns ===== -->
     <section class="band teas-band" aria-label="أنواع الشاي">
       <p class="band-note">الأسعار: كبير / صغير</p>
-      <div class="teas-grid">
+      <div class="menu-cards teas-grid">
 
-        <article class="tea">
-          <h2 class="tea-name">شاي جسار</h2>
-          <div class="tea-cups">
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-jassar-glass.webp" alt="" width="242" height="360">
-              <span class="cup-label">قزاز</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">7 / 6</span>
-            </div>
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-jassar-paper.webp" alt="" width="240" height="310">
-              <span class="cup-label">ورق</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">5 / 4</span>
-            </div>
+        <article class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/tea-jassar-glass.webp" alt="" width="242" height="360">
+            <img src="assets/img/tea-jassar-paper.webp" alt="" width="240" height="310">
+          </div>
+          <h2 class="card-name">شاي جسار</h2>
+          <div class="card-prices">
+            <span class="row"><span>قزاز</span><span class="price num">7 / 6</span></span>
+            <span class="row"><span>ورق</span><span class="price num">5 / 4</span></span>
           </div>
         </article>
 
-        <article class="tea">
-          <h2 class="tea-name">شاي مدخن</h2>
-          <div class="tea-cups">
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-smoked-glass.webp" alt="" width="360" height="359">
-              <span class="cup-label">قزاز</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">7 / 6</span>
-            </div>
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-smoked-paper.webp" alt="" width="272" height="234">
-              <span class="cup-label">ورق</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">5 / 4</span>
-            </div>
+        <article class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/tea-smoked-glass.webp" alt="" width="360" height="359">
+            <img src="assets/img/tea-smoked-paper.webp" alt="" width="272" height="234">
+          </div>
+          <h2 class="card-name">شاي مدخن</h2>
+          <div class="card-prices">
+            <span class="row"><span>قزاز</span><span class="price num">7 / 6</span></span>
+            <span class="row"><span>ورق</span><span class="price num">5 / 4</span></span>
           </div>
         </article>
 
-        <article class="tea">
-          <h2 class="tea-name">شاي أخضر</h2>
-          <div class="tea-cups">
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-green-glass.webp" alt="" width="248" height="360">
-              <span class="cup-label">قزاز</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">7 / 6</span>
-            </div>
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-green-paper.webp" alt="" width="238" height="310">
-              <span class="cup-label">ورق</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">5 / 4</span>
-            </div>
+        <article class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/tea-green-glass.webp" alt="" width="248" height="360">
+            <img src="assets/img/tea-green-paper.webp" alt="" width="238" height="310">
+          </div>
+          <h2 class="card-name">شاي أخضر</h2>
+          <div class="card-prices">
+            <span class="row"><span>قزاز</span><span class="price num">7 / 6</span></span>
+            <span class="row"><span>ورق</span><span class="price num">5 / 4</span></span>
           </div>
         </article>
 
-        <article class="tea">
-          <h2 class="tea-name">كرك</h2>
-          <div class="tea-cups">
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-karak-glass.webp" alt="" width="248" height="360">
-              <span class="cup-label">قزاز</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">7 / 6</span>
-            </div>
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-karak-paper.webp" alt="" width="269" height="360">
-              <span class="cup-label">ورق</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">5 / 4</span>
-            </div>
+        <article class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/tea-karak-glass.webp" alt="" width="248" height="360">
+            <img src="assets/img/tea-karak-paper.webp" alt="" width="269" height="360">
+          </div>
+          <h2 class="card-name">كرك</h2>
+          <div class="card-prices">
+            <span class="row"><span>قزاز</span><span class="price num">7 / 6</span></span>
+            <span class="row"><span>ورق</span><span class="price num">5 / 4</span></span>
           </div>
         </article>
 
-        <article class="tea">
-          <h2 class="tea-name">شاي مغربي</h2>
-          <div class="tea-cups">
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-jassar-glass.webp" alt="" width="242" height="360">
-              <span class="cup-label">قزاز</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">7 / 6</span>
-            </div>
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-jassar-paper.webp" alt="" width="240" height="310">
-              <span class="cup-label">ورق</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">5 / 4</span>
-            </div>
+        <article class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/tea-jassar-glass.webp" alt="" width="242" height="360">
+            <img src="assets/img/tea-jassar-paper.webp" alt="" width="240" height="310">
+          </div>
+          <h2 class="card-name">شاي مغربي</h2>
+          <div class="card-prices">
+            <span class="row"><span>قزاز</span><span class="price num">7 / 6</span></span>
+            <span class="row"><span>ورق</span><span class="price num">5 / 4</span></span>
           </div>
         </article>
 
-        <article class="tea">
-          <h2 class="tea-name">شاي عراقي</h2>
-          <div class="tea-cups">
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-jassar-glass.webp" alt="" width="242" height="360">
-              <span class="cup-label">قزاز</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">7 / 6</span>
-            </div>
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/tea-jassar-paper.webp" alt="" width="240" height="310">
-              <span class="cup-label">ورق</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">5 / 4</span>
-            </div>
+        <article class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/tea-jassar-glass.webp" alt="" width="242" height="360">
+            <img src="assets/img/tea-jassar-paper.webp" alt="" width="240" height="310">
+          </div>
+          <h2 class="card-name">شاي عراقي</h2>
+          <div class="card-prices">
+            <span class="row"><span>قزاز</span><span class="price num">7 / 6</span></span>
+            <span class="row"><span>ورق</span><span class="price num">5 / 4</span></span>
           </div>
         </article>
 
-        <article class="tea">
-          <h2 class="tea-name">نعناع وزعفران</h2>
-          <div class="tea-cups">
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/mint-saffron.webp" alt="" width="261" height="360">
-              <span class="cup-label">قزاز</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">7 / 6</span>
-            </div>
-            <div class="cup-row">
-              <img class="cup-img" src="assets/img/mint-saffron-paper.webp" alt="" width="284" height="360">
-              <span class="cup-label">ورق</span>
-              <span class="leader" aria-hidden="true"></span>
-              <span class="price num">5 / 4</span>
-            </div>
+        <article class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/mint-saffron.webp" alt="" width="261" height="360">
+            <img src="assets/img/mint-saffron-paper.webp" alt="" width="284" height="360">
+          </div>
+          <h2 class="card-name">نعناع وزعفران</h2>
+          <div class="card-prices">
+            <span class="row"><span>قزاز</span><span class="price num">7 / 6</span></span>
+            <span class="row"><span>ورق</span><span class="price num">5 / 4</span></span>
           </div>
         </article>
 
@@ -457,41 +364,46 @@ main{flex:1}
 
     <!-- ===== specialists ===== -->
     <section class="band" aria-label="مشروبات مختصة">
-      <ul class="menu-list">
+      <ul class="menu-cards specialists-grid">
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/sp-saudi.webp" alt="" width="278" height="306">
-          <span class="item-name">قهوة سعودية<span class="item-sub">دلة مع التمر</span></span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="price num">12</span>
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/sp-saudi.webp" alt="" width="278" height="306">
+          </div>
+          <h2 class="card-name">قهوة سعودية<span class="card-sub">دلة مع التمر</span></h2>
+          <span class="card-price num">12</span>
         </li>
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/sp-turkish.webp" alt="" width="341" height="245">
-          <span class="item-name">قهوة تركية</span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="price num">7</span>
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/sp-turkish.webp" alt="" width="341" height="245">
+          </div>
+          <h2 class="card-name">قهوة تركية</h2>
+          <span class="card-price num">7</span>
         </li>
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/v60-cup.webp" alt="" width="253" height="360">
-          <span class="item-name">V60<span class="item-sub">كبير / صغير</span></span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="price num">9</span>
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/v60-cup.webp" alt="" width="253" height="360">
+          </div>
+          <h2 class="card-name">V60<span class="card-sub">كبير / صغير</span></h2>
+          <span class="card-price num">9</span>
         </li>
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/sp-karkadeh.webp" alt="" width="207" height="360">
-          <span class="item-name">كركدية</span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="price num">10</span>
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/sp-karkadeh.webp" alt="" width="207" height="360">
+          </div>
+          <h2 class="card-name">كركدية</h2>
+          <span class="card-price num">10</span>
         </li>
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/sp-icedtea.webp" alt="" width="196" height="319">
-          <span class="item-name">ايس تي</span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="price num">10</span>
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/sp-icedtea.webp" alt="" width="196" height="319">
+          </div>
+          <h2 class="card-name">ايس تي</h2>
+          <span class="card-price num">10</span>
         </li>
 
       </ul>
@@ -509,41 +421,45 @@ main{flex:1}
 
     <!-- ===== pots & snacks ===== -->
     <section class="band" aria-label="البراد والمقبلات">
-      <ul class="menu-list">
+      <ul class="menu-cards pots-grid">
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/pot-barad.webp" alt="" width="330" height="360">
-          <span class="item-name">براد</span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="item-prices inline">
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/pot-barad.webp" alt="" width="330" height="360">
+          </div>
+          <h2 class="card-name">براد</h2>
+          <span class="card-prices inline">
             <span class="size-price">كبير <b class="num">20</b></span>
             <span class="size-price">وسط <b class="num">17</b></span>
             <span class="size-price">صغير <b class="num">14</b></span>
           </span>
         </li>
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/pot-abuarbaa.webp" alt="" width="360" height="254">
-          <span class="item-name">براد ابو اربعة</span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="price num">7</span>
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/pot-abuarbaa.webp" alt="" width="360" height="254">
+          </div>
+          <h2 class="card-name">براد ابو اربعة</h2>
+          <span class="card-price num">7</span>
         </li>
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/snack-tray.webp" alt="" width="360" height="134">
-          <span class="item-name">مكسرات مشكلة</span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="item-prices inline">
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/snack-tray.webp" alt="" width="360" height="134">
+          </div>
+          <h2 class="card-name">مكسرات مشكلة</h2>
+          <span class="card-prices inline">
             <span class="size-price">كبير <b class="num">7</b></span>
             <span class="size-price">صغير <b class="num">5</b></span>
           </span>
         </li>
 
-        <li class="menu-item">
-          <img class="item-img" src="assets/img/snack-cake.webp" alt="" width="256" height="269">
-          <span class="item-name">كيك برتقال</span>
-          <span class="leader" aria-hidden="true"></span>
-          <span class="price num">5</span>
+        <li class="menu-card">
+          <div class="card-media">
+            <img src="assets/img/snack-cake.webp" alt="" width="256" height="269">
+          </div>
+          <h2 class="card-name">كيك برتقال</h2>
+          <span class="card-price num">5</span>
         </li>
 
       </ul>
