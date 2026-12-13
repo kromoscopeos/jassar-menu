@@ -21,7 +21,7 @@
   --cream-2:#f2ebdc;
   --line:#e4d8c6;
   --plum:#5e3641;
-  --mauve:#7b6167;
+  --mauve:#6f555c;
   --camel:#a9815c;
   --camel-ink:#7d5c39;
   --tan:#cca78c;
@@ -77,7 +77,7 @@ main{flex:1}
   justify-content:space-between;
   align-items:center;
   gap:1rem;
-  padding-block:clamp(1.5rem,4.5vw,2.6rem) clamp(.8rem,2.5vw,1.2rem);
+  padding-block:clamp(1.5rem,4.5vw,2.6rem) clamp(.4rem,1.5vw,.8rem);
 }
 .masthead-title{
   font-family:var(--font-display);
@@ -106,7 +106,7 @@ main{flex:1}
   display:block;
   font-weight:600;
   font-size:.7rem;
-  letter-spacing:.26em;
+  letter-spacing:.2em;
   color:var(--camel-ink);
   margin-top:.1rem;
 }
@@ -114,7 +114,7 @@ main{flex:1}
 /* ============ bands ============ */
 .band{padding-block:clamp(1.4rem,4vw,2.4rem)}
 .band-note{
-  font-size:.8rem;
+  font-size:.85rem;
   color:var(--mauve);
   text-align:center;
   margin-bottom:clamp(.9rem,2.5vw,1.4rem);
@@ -140,15 +140,15 @@ main{flex:1}
 .cup-row{
   display:flex;
   align-items:center;
-  gap:.4rem;
+  gap:.55rem;
   font-size:.8rem;
   color:var(--mauve);
 }
 .cup-row .ico{width:19px;height:19px;color:var(--camel);flex:none;transition:color .18s ease,transform .18s ease}
 .cup-row:hover .ico{color:var(--plum);transform:translateY(-1px)}
-.cup-row .cup-img{height:26px;width:auto;max-width:44px;object-fit:contain;flex:none}
-/* atay keeps line-art cups (no asset): match image row height for rhythm */
-.tea:last-child .cup-row .ico{width:26px;height:26px}
+.cup-row .cup-img{height:26px;width:36px;object-fit:contain;flex:none}
+/* atay keeps line-art cups (no asset): same 36px icon box so prices align across rows */
+.tea:last-child .cup-row .ico{width:36px;height:26px}
 .cup-label{font-weight:600}
 .cup-row .price{font-weight:800;color:var(--camel-ink);font-size:.86rem}
 .cup-row .leader{display:none}
@@ -169,8 +169,9 @@ main{flex:1}
   .tea-cups{display:grid;gap:.5rem;justify-self:auto}
   .cup-row{align-items:stretch;font-size:.84rem}
   .cup-row .ico{align-self:center}
-  .cup-row .cup-img{height:38px;max-width:64px}
+  .cup-row .cup-img{height:38px;width:56px}
   .cup-label,.cup-row .price{align-self:center}
+  .tea:last-child .cup-row .ico{width:56px;height:38px}
   .cup-row .leader{
     display:block;
     flex:1;
@@ -195,9 +196,9 @@ main{flex:1}
 .ornament .rule{
   flex:1;
   height:1px;
-  background:linear-gradient(90deg,transparent,var(--tan),transparent);
+  background:linear-gradient(90deg,transparent,var(--tan) 30%,var(--tan) 70%,transparent);
 }
-.ornament .star{width:15px;height:15px;color:var(--camel);flex:none;opacity:.85}
+.ornament .star{width:18px;height:18px;color:var(--camel);flex:none}
 
 /* ---- menu lists ---- */
 .menu-list{
@@ -236,7 +237,7 @@ main{flex:1}
 .price-set{display:flex;align-items:center;gap:.35rem;font-size:.8rem}
 .price-set .ico{width:16px;height:16px;color:var(--camel)}
 .price-set .num{font-weight:800;color:var(--camel-ink);font-size:.86rem}
-.item-prices.inline{flex-direction:row;flex-wrap:wrap;gap:.3rem .85rem;justify-content:flex-end}
+.item-prices.inline{flex-direction:row;flex-wrap:wrap;gap:.35rem 1.15rem;justify-content:flex-end}
 .size-price{font-size:.82rem;color:var(--mauve);white-space:nowrap}
 .size-price b{font-weight:800;color:var(--camel-ink);margin-inline-start:.3rem}
 .price{font-weight:800;color:var(--camel-ink);font-size:.96rem;flex:none}
@@ -270,7 +271,7 @@ main{flex:1}
   list-style:none;
   max-width:620px;
   margin-inline:auto;
-  text-align:start;
+  text-align:center;
 }
 @media(min-width:720px){
   .addons-list{grid-template-columns:repeat(3,1fr)}
@@ -433,6 +434,7 @@ main{flex:1}
       <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
         <rect x="5.5" y="5.5" width="13" height="13" rx="1"/>
         <rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/>
+        <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
       </svg>
       <span class="rule"></span>
     </div>
@@ -528,6 +530,7 @@ main{flex:1}
       <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
         <rect x="5.5" y="5.5" width="13" height="13" rx="1"/>
         <rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/>
+        <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
       </svg>
       <span class="rule"></span>
     </div>
@@ -586,6 +589,7 @@ main{flex:1}
       <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
         <rect x="5.5" y="5.5" width="13" height="13" rx="1"/>
         <rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/>
+        <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
       </svg>
       <span class="rule"></span>
     </div>
@@ -614,6 +618,7 @@ main{flex:1}
       <svg class="star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
         <rect x="5.5" y="5.5" width="13" height="13" rx="1"/>
         <rect x="5.5" y="5.5" width="13" height="13" rx="1" transform="rotate(45 12 12)"/>
+        <circle cx="12" cy="12" r="1.7" fill="currentColor" stroke="none"/>
       </svg>
       <span class="rule"></span>
     </div>

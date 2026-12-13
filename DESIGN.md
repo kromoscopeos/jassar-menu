@@ -16,7 +16,7 @@ Extracted from the menu thumbnail (PIL palette + vision pass); values as impleme
 |---|---|---|
 | `--cream` / `--cream-2` | `#f6f1e8` / `#f2ebdc` | page ground (soft vertical gradient) |
 | `--plum` | `#5e3641` | display type, structure, camel silhouette |
-| `--mauve` | `#7b6167` | secondary text (cup labels, notes) |
+| `--mauve` | `#6f555c` | secondary text (cup labels, notes) |
 | `--camel` / `--camel-ink` | `#a9815c` / `#7d5c39` | icons, leaders, dunes / prices |
 | `--tan` | `#cca78c` | near dune, scrollbar thumb |
 | `--lavender` | `#9b8797` | footer floral family — footer sprigs are now the café's real lavender artwork |
@@ -37,7 +37,7 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 - **Teas:** compact one-line rows <720px → 3-column grid ≥720px → 5-column grid ≥980px (شاي جسار / شاي مدخن / شاي أخضر / كرك / اتاي مغربي). Each: glass row (قزاز 7/6) + paper row (ورق 5/4) with dotted leaders. Rows carry the café's real cup artwork (glass/paper per tea) at 26px mobile / 38px desktop; اتاي مغربي keeps the line-art cup icons (no asset) sized to match the image rows.
 - **Specialists & pots/snacks:** 1-col list <860px → 2-col ≥860px. Two-tier rows (تجاي عراقي، نعناع وزعفران) stack both price sets; their leader centers on the name, single-row leaders sit near the price baseline.
 - **بف:** photo-card band between pots/snacks and add-ons — 3 equal cards (جبن مالح / جبن شيدر / شيدر هالبينو), enamel-pin artwork ≤170px wide, name under each. No prices yet (owner pending).
-- **Add-ons:** centered heading, 2-col → 3-col grid, no prices (per menu).
+- **Add-ons:** centered heading, 2-col → 3-col grid with centered columns (symmetric, no gutter-hugging), no prices (per menu).
 - **Footer:** desert horizon SVG, `clamp(120px,20vw,175px)` tall — layered dunes, one-humped dromedary (plum silhouette), lavender sprigs flanking the camel, positioned inside the mobile crop window so they survive `slice` scaling at every width.
 
 ## Components
