@@ -50,7 +50,7 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 
 ## Real assets
 
-Source: the café's own library — `Pictures/tea/` (cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs, wide camel-on-dunes watercolor, lavender botanical corner art, mint-saffron pin illustration, 4-compartment snack tray, enamel teapot pin) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 26 WebPs + `favicon.png` in `assets/img/`: 21 menu-item assets, `logo`, the three footer-scene pieces (`camel-dunes`, `lavender-corner-left`, `lavender-corner-right`), and 1 processed spare (`pot-small`). The former Gemini-sprig `lavender.webp` was removed in favor of the café's real lavender artwork; the `snack-nuts-*` pair was superseded by the café's real 4-compartment tray.
+Source: the café's own library — `Pictures/tea/` (cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs, wide camel-on-dunes watercolor, lavender botanical corner art, mint-saffron pin illustration, 4-compartment snack tray, enamel teapot pin) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 25 WebPs + `favicon.png` in `assets/img/`: 21 menu-item assets, `logo`, the three footer-scene pieces (`camel-dunes`, `lavender-corner-left`, `lavender-corner-right`); unused files live in `assets/img/unused/` (processed spare `pot-small`, page-1 thumbnail `menu-p1-thumb`). The former Gemini-sprig `lavender.webp` was removed in favor of the café's real lavender artwork; the `snack-nuts-*` pair was superseded by the café's real 4-compartment tray.
 
 Pipeline (scripts in `~/.hermes/cache/scratch/teaproc/`):
 
@@ -58,7 +58,7 @@ Pipeline (scripts in `~/.hermes/cache/scratch/teaproc/`):
 2. **Plate pass** — where a light-gray serving plate survived the flood (dominant ring colour ≈ (230,230,230)), a second flood removes it. **Native-alpha exceptions — karkadeh, mint saffron, snack tray & abu-arbaa pot:** `hibiscus.png` ships with clean native binary alpha (83.6% opaque, zero semi-transparent pixels); `mint saffron.png`, `tray_big*.png` and `teapot_small*.png` ship with clean native alpha (single component, zero strays) — all four bypass keying (stray-component removal + crop/resize only). The original flood pipeline eroded karkadeh's light-pink lid — owner flagged the result as looking bad; re-processed from source alpha 2026-12-13.
 3. **Crop + resize** — subject bbox + 8% padding, max-dim 360px, WebP q85.
 4. **Sliver fill** — interior transparent components ≤300px filled by multi-source BFS from visible neighbours (contour pinholes from resampling).
-5. **Programmatic audit** — per file: transparency %, interior hole components (BFS from border), low-transparency check. **All 21 pass:** zero unintended holes; pot-large and pot-abuarbaa keep their handle-loop gaps (2,191px / 2,078px — legitimate negative space). mint-saffron's glass interior (mouth + headspace) is tinted with a pale sage sampled from its own liquid surface during processing — the owner's 2048px redraw leaves it transparent, which read as missing fill against the cream page at row size. Vision pass on cream-composited sheets confirms silhouettes read cleanly.
+5. **Programmatic audit** — per file: transparency %, interior hole components (BFS from border), low-transparency check. **All 21 pass:** zero unintended holes; pot-barad and pot-abuarbaa keep their handle-loop gaps (2,191px / 2,078px — legitimate negative space). mint-saffron's glass interior (mouth + headspace) is tinted with a pale sage sampled from its own liquid surface during processing — the owner's 2048px redraw leaves it transparent, which read as missing fill against the cream page at row size. Vision pass on cream-composited sheets confirms silhouettes read cleanly.
 
 Footer scene art (separate pipeline):
 
@@ -77,14 +77,14 @@ Mapping (menu → asset):
 | كركدية | `sp-karkadeh` (native source alpha) |
 | V60 | `v60-cup` (coffee-cup cutout from `coffee.png`) |
 | ايس تي | `sp-icedtea` |
-| براد | `pot-large` |
+| براد | `pot-barad` |
 | براد ابو اربعة | `pot-abuarbaa` (enamel teapot pin cutout, native alpha) |
 | مكسرات مشكلة | `snack-tray` (4-compartment tray, native alpha; superseded `snack-nuts-*`) |
 | كيك برتقال | `snack-cake` |
-| بف ×3 | `puff-salty`, `puff-cheddar`, `puff-jalapeno` |
+| بف ×3 | `puff-salty`, `puff-cheddar`, `puff-habanero` |
 | masthead badge | `logo` |
 | footer camel-on-dunes strip | `camel-dunes` |
-| footer lavender corners | `lavender-corner` |
+| footer lavender corners | `lavender-corner-left`, `lavender-corner-right` |
 | favicon | `favicon.png` |
 
 Note: puff/cake, mint-saffron, snack-tray and abu-arbaa-pot artwork is enamel-pin illustration style, not photography — owner supplied these as the items' «photos»; style flagged for confirmation.

@@ -71,8 +71,7 @@ web craft.
   كبير / صغير); price pairs (e.g. 7 / 6, 5 / 4, 7 / 5); calories lines (السعرات); براد prices
   (كبير 20 / وسط 17 / صغير 14); add-ons list (نعناع، حبق، زعتر، شيح، خزامة، سكر استيفيا،
   نعناع وزعفران، كيك برتقال).
-- Page-1 thumbnail: `assets/menu-p1-thumb.png` (376×530) and 3× upscale `assets/menu-p1-3x.png`
-  (1128×1590).
+- Page-1 thumbnail (extraction evidence, not used on the page): `assets/img/unused/menu-p1-thumb.png` (376×530).
 - Palette extracted from the thumbnail: cream ground #f2ebdc–#f6f1e8; plum #5e3641; mauve #7b6167;
   lavender #9b8797; camel/tan #a9815c, #cca78c; warm greys #a7998b / #827973.
 - Absences: no exported Canva assets (original logo/illustrations) — do not fabricate the café's
