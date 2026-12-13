@@ -38,7 +38,7 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 - **Specialists & pots/snacks:** 1-col list <860px → 2-col ≥860px. Specialists (5): قهوة سعودية / قهوة تركية / كركدية / V60 / ايس تي — single-line rows with the café's real vessel artwork and dotted leaders (تجاي عراقي and نعناع وزعفران moved to the tea grid per owner). Pots & snacks: براد (real pot art), مكسرات مشكلة, كيك برتقال.
 - **بف:** photo-card band between pots/snacks and add-ons — 3 equal cards (جبن مالح / جبن شيدر / شيدر هالبينو), enamel-pin artwork ≤170px wide, name under each. No prices yet (owner pending).
 - **Add-ons:** centered heading, 2-col → 3-col grid with centered columns (symmetric, no gutter-hugging), no prices (per menu).
-- **Footer:** `clamp(120px,20vw,175px)`-tall scene band built from the café's real artwork — the wide watercolor camel-on-dunes strip (`camel-dunes.webp`, 2200×275, 8:1 aspect) cover-fit so it clips horizontally at any viewport ratio, its bottom edge alpha-faded into the cream; the café's lavender botanical corner art (`lavender-corner.webp`) placed bottom-right and bottom-left (mirrored) at 82% height, framing the scene symmetrically.
+- **Footer:** full-bleed scene band — `width:100vw` pulled out of the page padding via `margin-inline:calc(50% - 50vw)`, with `html{overflow-x:clip}` so the 100vw trick never adds a scrollbar — so the artwork reaches the window edges on every viewport. `clamp(120px,20vw,175px)`-tall, built from the café's real artwork: the wide watercolor camel-on-dunes strip (`camel-dunes.webp`, 2200×275, 8:1 aspect) cover-fit so it clips horizontally at any viewport ratio and spans the full width behind the corners, its bottom edge alpha-faded into the cream; the café's lavender botanical corner art as a dedicated unmirrored pair (`lavender-corner-left` / `lavender-corner-right`) anchored flush to the window's left and right edges at 82% height.
 
 ## Components
 
@@ -50,7 +50,7 @@ Cream dominates (~85%); plum carries all reading weight; lavender never leaves t
 
 ## Real assets
 
-Source: the café's own library — `Pictures/tea/` (cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs, wide camel-on-dunes watercolor, lavender botanical corner art, mint-saffron pin illustration, 4-compartment snack tray, enamel teapot pin) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 25 WebPs + `favicon.png` in `assets/img/`: 21 menu-item assets, `logo`, the three footer-scene pieces (`camel-dunes`, `lavender-corner-left`, `lavender-corner-right`); unused files live in `assets/img/unused/` (processed spare `pot-small`, page-1 thumbnail `menu-p1-thumb`). The former Gemini-sprig `lavender.webp` was removed in favor of the café's real lavender artwork; the `snack-nuts-*` pair was superseded by the café's real 4-compartment tray.
+Source: the café's own library — `Pictures/tea/` (cups, glasses, dallah, cezve, karkadeh (= `hibiscus.png`), iced tea, pots, nuts, cake, logo, botanical sprigs, wide camel-on-dunes watercolor, lavender botanical corner art, mint-saffron pin illustration, 4-compartment snack tray, enamel teapot pin) and `Pictures/gen/` (enamel-pin-style puff & cake illustrations). 26 WebPs + `favicon.png` in `assets/img/`: 22 menu-item assets, `logo`, the three footer-scene pieces (`camel-dunes`, `lavender-corner-left`, `lavender-corner-right`); unused files live in `assets/img/unused/` (processed spare `pot-small`, page-1 thumbnail `menu-p1-thumb`). The former Gemini-sprig `lavender.webp` was removed in favor of the café's real lavender artwork; the `snack-nuts-*` pair was superseded by the café's real 4-compartment tray.
 
 Pipeline (scripts in `~/.hermes/cache/scratch/teaproc/`):
 
@@ -71,7 +71,7 @@ Mapping (menu → asset):
 |---|---|
 | شاي جسار / مدخن / أخضر / كرك — قزاز & ورق | `tea-jassar-*`, `tea-smoked-*`, `tea-green-*`, `tea-karak-*` |
 | شاي مغربي / شاي عراقي — قزاز & ورق | reuse `tea-jassar-glass` / `tea-jassar-paper` (owner: same drink in reality) |
-| نعناع وزعفران — قزاز & ورق | `mint-saffron.webp` — pin-style cutout, native alpha with tinted glass interior, both rows |
+| نعناع وزعفران — قزاز & ورق | `mint-saffron.webp` (قزاز — pin-style cutout, native alpha, tinted glass interior) + `mint-saffron-paper.webp` (ورق — owner's paper-cup version, solid cup, no tint needed) |
 | قهوة سعودية | `sp-saudi` |
 | قهوة تركية | `sp-turkish` |
 | كركدية | `sp-karkadeh` (native source alpha) |

@@ -32,7 +32,7 @@
 
 /* ============ base ============ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scrollbar-color:var(--tan) var(--cream)}
+html{scrollbar-color:var(--tan) var(--cream);overflow-x:hidden;overflow-x:clip}
 ::-webkit-scrollbar{width:10px}
 ::-webkit-scrollbar-track{background:var(--cream)}
 ::-webkit-scrollbar-thumb{background:var(--tan);border-radius:5px}
@@ -271,6 +271,8 @@ main{flex:1}
   margin-top:clamp(.6rem,2vw,1.4rem);
   height:clamp(120px,20vw,175px);
   overflow:hidden;
+  width:100vw;
+  margin-inline:calc(50% - 50vw);
 }
 .horizon-scene{
   position:absolute;
@@ -432,7 +434,7 @@ main{flex:1}
               <span class="price num">7 / 6</span>
             </div>
             <div class="cup-row">
-              <img class="cup-img" src="assets/img/mint-saffron.webp" alt="" width="261" height="360">
+              <img class="cup-img" src="assets/img/mint-saffron-paper.webp" alt="" width="284" height="360">
               <span class="cup-label">ورق</span>
               <span class="leader" aria-hidden="true"></span>
               <span class="price num">5 / 4</span>
