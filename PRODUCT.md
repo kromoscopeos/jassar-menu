@@ -54,6 +54,7 @@ web craft.
 - Where the owner's live instructions conflict with strict Canva page-1 fidelity, the owner's instructions win; prices still must never be invented.
 - Owner pricing + currency directive (Dec 2026): «add price 2 to بف» — all three بف variants priced at 2; «use the riyal symbol next to prices» — every price site-wide now carries the new official Saudi riyal sign ⃁ (U+20C1 SAUDI RIYAL SIGN, Unicode 17.0, approved by King Salman Feb 2025 via SAMA — distinct from the old ﷼ U+FDFC), placed per SAMA's usage rules to the left of the number with a space. Since no widespread font ships the glyph yet, the page self-hosts a 1.2 KB single-glyph subset (Noto Naskh Arabic → `assets/fonts/riyal-sign.woff2`, `'Riyal Sign'` @font-face gated to `unicode-range: U+20C1`) so the symbol renders on every device immediately.
 - Karak pricing (Dec 2026): owner — «karak is priced now at 7/8 glass 5/6 paper»; rendered per the site's large-first pair convention (subtitle «الأسعار: كبير / صغير»): قزاز ⃁ 8 / ⃁ 7, ورق ⃁ 6 / ⃁ 5 (karak replaces the default tea prices 7/6, 5/4).
+- Owner directive (Dec 28, 2026): the شاي أخضر paper-cup artwork carried a residual gray drop shadow along its right flank (left over from flood processing of the source drawing). «green tea image has shadow that needs eliminating — use google flow … it has great transparency support». Reprocessed via a Google Flow image edit (shadow removed, fully transparent background, artwork unchanged); `tea-green-paper.webp` replaced, now 260×360 shadow-free.
 
 ## Capabilities and Constraints
 
